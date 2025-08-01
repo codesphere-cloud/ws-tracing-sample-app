@@ -1,0 +1,35 @@
+schemaVersion: v0.2
+prepare:
+  steps:
+    - command: pip install flask --target=/home/user/app/pipLib
+test:
+  steps: []
+run:
+  server-1:
+    steps:
+      - command: PYTHONPATH=/home/user/app/pipLib python3 server.py
+    plan: 8
+    replicas: 1
+    isPublic: true
+    network:
+      path: /server-1
+      stripPath: true
+  server-2:
+    steps:
+      - command: PYTHONPATH=/home/user/app/pipLib python3 server.py
+    plan: 8
+    replicas: 1
+    isPublic: true
+    network:
+      path: /server-2
+      stripPath: true
+  server-3:
+    steps:
+      - command: PYTHONPATH=/home/user/app/pipLib python3 server.py
+    plan: 8
+    replicas: 1
+    isPublic: true
+    network:
+      path: /server-3
+      stripPath: true
+
